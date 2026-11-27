@@ -3,12 +3,10 @@
 *.osm.pbf
 *.gpkg
 *.jsonl
-*.dgn
 *.json
 Istanbul_Yol_Guvenligi_Tum_Kusurlar.csv
 Istanbul_Kara_Noktalar_Oncelikli.csv
 osm_cache/
-2017_HALIHAZIR_ALTLIK_dgn/
 
 # --- Üretilen ara çıktılar ---
 rapor_gorselleri/

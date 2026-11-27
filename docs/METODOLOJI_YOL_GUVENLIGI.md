@@ -1,6 +1,6 @@
 # İstanbul Geneli Yol Geometrisi ve Yol Güvenliği Kara Nokta Analizi Metodolojisi
 
-Bu doküman, İstanbul Büyükşehir Belediyesi sınırları içerisindeki yol ağının **1/1000 ölçekli 3 Boyutlu Sayısal Halihazır Harita (DGN)**, **OpenStreetMap (OSM) Yol Ağı Topolojisi** ve **İBB Trafik Sensör (Geohash)** verileriyle incelenmesi sürecini, veri mimarisini ve risk skorlama metodolojisini detaylandırmaktadır.
+Bu doküman, İstanbul Büyükşehir Belediyesi sınırları içerisindeki yol ağının **3 Boyutlu Sayısal Yol Geometrisi**, **OpenStreetMap (OSM) Yol Ağı Topolojisi** ve **İBB Trafik Sensör (Geohash)** verileriyle incelenmesi sürecini, veri mimarisini ve risk skorlama metodolojisini detaylandırmaktadır.
 
 ---
 
@@ -8,10 +8,8 @@ Bu doküman, İstanbul Büyükşehir Belediyesi sınırları içerisindeki yol a
 
 | Veri Kaynağı | Format / Katmanlar | Kapsam / Boyut | Açıklama |
 | :--- | :--- | :--- | :--- |
-| **1/1000 Halihazır DGN Altlıkları** | DGN v8 (`Yol_Sose`, `Yol_Kaldirim_kenari_bordurtasi`, `Y_Kot_Noktasi`, `Y_Cadde_Yol`) | 15.522 Pafta (2017) | 3B çizgiler, yükseklik kotları, bordür ve platform sınırları. |
 | **OSM Yol Ağı Topolojisi** | GeoJSONL / OSM pbf (`highway=*`) | ~125 MB / ~88.000 düğüm | Yol hiyerarşisi, kavşak açıları, çıkmaz sokaklar (cul-de-sac). |
 | **İBB Trafik Hız ve Hacim Verisi** | JSON / Geohash (`AVERAGE_SPEED`, `NUMBER_OF_VEHICLES`) | 552 MB / 2.400 sensör | 740+ zaman dilimi medyan hız, pik saat hızı ve araç hacmi. |
-| **İETT Durak & İlçe Referansı** | CSV / TM30 (`durak_los_master.csv`) | 15.941 Durak / 39 İlçe | Noktasal koordinatların ilçe ve mahalleye mekansal atanması (KD-Tree). |
 
 ---
 

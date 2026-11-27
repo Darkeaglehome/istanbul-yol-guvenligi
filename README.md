@@ -1,6 +1,6 @@
 # İstanbul Yol Güvenliği ve Geometrik Kusur Analizi
 
-**İstanbul'un 39 ilçesinde, 15.522 adet 1/1000 ölçekli halihazır paftanın 3B yol geometrisi, OpenStreetMap yol ağı topolojisi ve İBB trafik sensör verileriyle üretilmiş kara nokta (blackspot) analizi.**
+**İstanbul'un 39 ilçesinde, 3B yol geometrisi, OpenStreetMap yol ağı topolojisi ve İBB trafik sensör verileriyle üretilmiş kara nokta (blackspot) analizi.**
 
 [English version →](README.en.md) · [Canlı Harita](https://darkeaglehome.github.io/istanbul-yol-guvenligi/) · [Metodoloji](docs/METODOLOJI_YOL_GUVENLIGI.md)
 
@@ -50,10 +50,8 @@ Tek bir HTML dosyasıdır (`index.html`, ~4,4 MB), kurulum gerektirmez; tarayıc
 
 | Veri | Format | Kapsam |
 | :--- | :--- | :--- |
-| 1/1000 Halihazır DGN Altlıkları | DGN v8 (`Yol_Sose`, `Yol_Kaldirim_kenari_bordurtasi`, `Y_Kot_Noktasi`, `Y_Cadde_Yol`) | 15.522 pafta (2017) |
 | OSM Yol Ağı Topolojisi | OSM PBF / GeoJSONL (`highway=*`) | ~125 MB, ~88.000 düğüm |
 | İBB Trafik Hız ve Hacim Verisi | JSON / Geohash (`AVERAGE_SPEED`, `NUMBER_OF_VEHICLES`) | 552 MB, 2.400 sensör |
-| İETT Durak ve İlçe Referansı | CSV (TM30) | 15.941 durak, 39 ilçe |
 
 ---
 
@@ -100,7 +98,7 @@ Sınıflandırma: **≥ 75** kritik kara nokta · **55–74** yüksek riskli · 
     ├── osm_topology.py               # OSM kavşak/çıkmaz topolojisi
     ├── osm_extract.py                # PBF'den İstanbul yol ağını çıkarır
     ├── traffic_agg.py                # İBB sensör verisini geohash bazında toplar
-    ├── scan_index.py / pafta_index  # DGN pafta envanteri ve tile eşlemesi
+    ├── scan_index.py                 # Ham veri envanteri ve tile eşlemesi
     ├── crs_check.py                  # Koordinat sistemi doğrulaması
     ├── run_geom.py                   # Geometri çıkarımını toplu çalıştırır
     ├── generate_charts_and_excel.py  # Grafikler + Excel çalışma kitabı
@@ -116,7 +114,7 @@ Sınıflandırma: **≥ 75** kritik kara nokta · **55–74** yüksek riskli · 
 - **İnteraktif harita** (`index.html`).
 - **İlçe özeti** (`data/Ilce_Bazli_Yol_Guvenligi_Ozeti.csv`): 17 sütun, ham kusur sayıları dahil.
 
-> **Depoda yer almayan dosyalar:** Ham DGN altlıkları, OSM PBF (~650 MB), İBB trafik JSON'u (~550 MB) ve tam kusur listeleri (`Istanbul_Yol_Guvenligi_Tum_Kusurlar.csv` 187 MB, `Istanbul_Kara_Noktalar_Oncelikli.csv` 127 MB) lisans/boyut nedeniyle depoya dahil edilmemiştir. Betikler bu dosyaları aynı dizinde bekler.
+> **Depoda yer almayan dosyalar:** Ham OSM PBF (~650 MB), İBB trafik JSON'u (~550 MB) ve tam kusur listeleri (`Istanbul_Yol_Guvenligi_Tum_Kusurlar.csv` 187 MB, `Istanbul_Kara_Noktalar_Oncelikli.csv` 127 MB) lisans/boyut nedeniyle depoya dahil edilmemiştir. Betikler bu dosyaları aynı dizinde bekler.
 
 ---
 

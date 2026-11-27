@@ -1,6 +1,6 @@
 # Istanbul Road Safety & Geometric Defect Analysis
 
-**Blackspot analysis across Istanbul's 39 districts, built from the 3D road geometry of 15,522 cadastral sheets (1:1000), OpenStreetMap road-network topology and İBB (Istanbul Metropolitan Municipality) traffic sensor data.**
+**Blackspot analysis across Istanbul's 39 districts, built from 3D road geometry, OpenStreetMap road-network topology and İBB (Istanbul Metropolitan Municipality) traffic sensor data.**
 
 [Türkçe sürüm →](README.md) · [Live map](https://darkeaglehome.github.io/istanbul-yol-guvenligi/) · [Methodology](docs/METODOLOJI_YOL_GUVENLIGI.md)
 
@@ -50,10 +50,8 @@ A single self-contained HTML file (`index.html`, ~4.4 MB). No build step — ope
 
 | Data | Format | Extent |
 | :--- | :--- | :--- |
-| 1:1000 base maps (halihazır) | DGN v8 (`Yol_Sose`, `Yol_Kaldirim_kenari_bordurtasi`, `Y_Kot_Noktasi`, `Y_Cadde_Yol`) | 15,522 sheets (2017) |
 | OSM road network topology | OSM PBF / GeoJSONL (`highway=*`) | ~125 MB, ~88,000 nodes |
 | İBB traffic speed & volume | JSON / geohash (`AVERAGE_SPEED`, `NUMBER_OF_VEHICLES`) | 552 MB, 2,400 sensors |
-| İETT stop & district reference | CSV (TM30) | 15,941 stops, 39 districts |
 
 ---
 
@@ -100,7 +98,7 @@ Classes: **≥ 75** critical blackspot · **55–74** high risk · **35–54** m
     ├── osm_topology.py               # OSM junction / dead-end topology
     ├── osm_extract.py                # Extracts the Istanbul network from PBF
     ├── traffic_agg.py                # Aggregates İBB sensors per geohash
-    ├── scan_index.py                 # DGN sheet inventory and tile mapping
+    ├── scan_index.py                 # Raw data inventory and tile mapping
     ├── crs_check.py                  # Coordinate reference system checks
     ├── run_geom.py                   # Batch geometry extraction
     ├── generate_charts_and_excel.py  # Charts + Excel workbook
@@ -116,7 +114,7 @@ Classes: **≥ 75** critical blackspot · **55–74** high risk · **35–54** m
 - **Interactive map** (`index.html`).
 - **District summary** (`data/Ilce_Bazli_Yol_Guvenligi_Ozeti.csv`): 17 columns including raw defect counts.
 
-> **Not included in the repo:** raw DGN sheets, the OSM PBF (~650 MB), the İBB traffic JSON (~550 MB) and the full defect tables (`Istanbul_Yol_Guvenligi_Tum_Kusurlar.csv` 187 MB, `Istanbul_Kara_Noktalar_Oncelikli.csv` 127 MB), due to size and licensing. The scripts expect those files beside them.
+> **Not included in the repo:** the OSM PBF (~650 MB), the İBB traffic JSON (~550 MB) and the full defect tables (`Istanbul_Yol_Guvenligi_Tum_Kusurlar.csv` 187 MB, `Istanbul_Kara_Noktalar_Oncelikli.csv` 127 MB), due to size and licensing. The scripts expect those files beside them.
 
 ---
 
