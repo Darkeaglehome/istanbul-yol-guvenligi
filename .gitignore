@@ -1,0 +1,31 @@
+# --- Ham veri (boyut/lisans nedeniyle depo dışı) ---
+*.pbf
+*.osm.pbf
+*.gpkg
+*.jsonl
+*.dgn
+*.json
+Istanbul_Yol_Guvenligi_Tum_Kusurlar.csv
+Istanbul_Kara_Noktalar_Oncelikli.csv
+osm_cache/
+2017_HALIHAZIR_ALTLIK_dgn/
+
+# --- Üretilen ara çıktılar ---
+rapor_gorselleri/
+problems/
+work/
+__pycache__/
+*.pyc
+*.log
+tilestats.csv
+traffic_geohash.csv
+pafta_index.csv
+_levels_sample.txt
+*.png
+!docs/**/*.png
+
+# --- İşletim sistemi / editör ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
