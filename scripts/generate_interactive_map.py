@@ -507,7 +507,7 @@ def build_html(points, ilce_stats):
     <div class="glass-panel">
         <div class="panel-header">
             <h1>İstanbul Yol Güvenliği ve Kara Nokta Denetimi</h1>
-            <p>OSM Topolojisi • İBB Trafik Sensör Füzyonu</p>
+            <p>Eğim Haritası • OSM Topolojisi • İBB Trafik Sensör Füzyonu</p>
         </div>
         
         <div class="panel-body">
